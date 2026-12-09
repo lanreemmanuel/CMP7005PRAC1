@@ -36,3 +36,27 @@ def cohort(d, ages, genders):
 
 def numeric_summary(d, columns):
     return d.groupby('Hypertension')[columns].agg(['count','median','mean']).T
+
+
+# Validated application datasets
+PREPROCESSED = ROOT / "data/preprocessed_hypertension.csv"
+RISK_FACTORS = ROOT / "data/hypertension_risk_factors.csv"
+
+
+def load_preprocessed_data():
+    """Load the validated population analysis dataset."""
+    data = pd.read_csv(PREPROCESSED)
+
+    # Maintain compatibility with existing functions
+    data["HTN"] = data["Hypertension_Binary"]
+
+    return data
+
+
+def load_risk_factor_data():
+    """Load the dataset excluding potential target leakage."""
+    data = pd.read_csv(RISK_FACTORS)
+
+    data["HTN"] = data["Hypertension_Binary"]
+
+    return data
