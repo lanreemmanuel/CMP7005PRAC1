@@ -1,0 +1,13 @@
+ID,What I Found,Proposed Action,Justification,What I Changed,Status
+D01,"2,308 missing values across 8 variables",Apply variable-specific missing-value handling,Preserve sample size and minimise information loss,,
+D02,Alcohol consumption has 27.36% missing values,Introduce an Unknown category,Avoid unsupported assumptions about alcohol consumption,,
+D03,Five numerical variables contain missing values,Evaluate median imputation,Median is less sensitive to extreme values,,
+D04,Salt intake and stress level contain missing values,Evaluate explicit Unknown categories,Avoid assigning unsupported lifestyle responses,,
+D05,No exact duplicate records detected,"Retain all 5,000 records",Prevent unnecessary information loss,,
+D06,274 potential numerical outlier values,Retain plausible extreme values,Preserve potentially meaningful physiological variation,,
+D07,Hypertension outcome has no missing values,Preserve the original outcome variable,Maintain the recorded outcome for statistical comparisons,,
+D08,Dataset contains synthetic healthcare records,Restrict conclusions to educational analysis,Findings cannot establish real-world clinical validity,,
+D09,Blood pressure and BP category may define hypertension,Check for target leakage,Avoid circular conclusions in early risk identification,,
+D10,Median imputation produced only minor effect size changes.,Compare available-case analysis with median imputation.,Avoid unnecessary modification of observed distributions.,Retained available-case analysis.,Implemented
+D11,IQR winsorisation produced negligible effect size changes.,Evaluate sensitivity to extreme numerical observations.,Preserve potentially meaningful physiological variation.,Retained plausible numerical outliers.,Implemented
+D12,Including Unknown categories produced minor association changes.,Compare inclusion and exclusion of Unknown observations.,Avoid interpreting missing information as actual behaviour.,Retained Unknown categories but excluded them from primary tests.,Implemented
