@@ -153,7 +153,7 @@ st.markdown(
     """
 )
 
-st.caption("Educational population analysis only.")
+st.warning("Educational population analysis only.")
 
 
 # --------------------------------------------------
