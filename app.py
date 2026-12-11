@@ -153,12 +153,7 @@ st.markdown(
     """
 )
 
-st.warning(
-    "Educational population analysis only. "
-    "This application is not a clinically validated diagnostic "
-    "or individual risk prediction tool. "
-    "Observed associations do not establish causation."
-)
+st.caption("Educational population analysis only.")
 
 
 # --------------------------------------------------
