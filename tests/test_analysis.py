@@ -8,4 +8,8 @@ def test_source():
     assert d.Alcohol_Consumption.eq('Unknown').sum()==1368
     assert d.Sleep_Hours.isna().sum()==163
 
-
+def test_groups():
+    d=prepare(load_data()); t=prevalence(d,'Gender'); assert t.n.sum()==5000
+    assert (t.lower_pct<=t.prevalence_pct).all(); assert (t.upper_pct>=t.prevalence_pct).all()
+    assert cohort(d,(18,90),[]).empty
+    assert len(cohort(d,(18,90),['Female','Male']))==5000
